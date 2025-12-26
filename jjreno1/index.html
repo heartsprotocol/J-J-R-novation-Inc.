@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>J&J Rénovation Inc.</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .contact-info {
+            background: #34495e;
+            color: white;
+            padding: 1rem;
+            text-align: center;
+        }
+        
+        .contact-info a {
+            color: #3498db;
+            text-decoration: none;
+            margin: 0 1rem;
+        }
+        
+        nav {
+            background: #ecf0f1;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        nav a {
+            color: #2c3e50;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+            padding: 0.5rem 1rem;
+        }
+        
+        nav a:hover {
+            color: #3498db;
+        }
+        
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        section {
+            padding: 3rem 0;
+            margin: 2rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: #2c3e50;
+            margin-bottom: 2rem;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 0.5rem;
+            display: inline-block;
+            width: 100%;
+        }
+        
+        .logo-section {
+            text-align: center;
+            margin: 2rem 0;
+        }
+        
+        .logo-section img {
+            max-width: 300px;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .accueil-content {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .accueil-content p {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+        
+        .accueil-highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .highlight-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .highlight-card h3 {
+            color: #3498db;
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .service-card {
+            background: white;
+            border: 2px solid #ecf0f1;
+            border-radius: 8px;
+            padding: 2rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border-color: #3498db;
+        }
+        
+        .service-card h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .service-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .service-card li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .service-card li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #3498db;
+            font-weight: bold;
+        }
+        
+        .estimation-section {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+        
+        .estimation-section h2 {
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        button {
+            background: #3498db;
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+        }
+        
+        button:hover {
+            background: #2980b9;
+        }
+        
+        button:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+        }
+        
+        .message {
+            padding: 1rem;
+            border-radius: 4px;
+            text-align: center;
+            margin-top: 1rem;
+            display: none;
+        }
+        
+        .success-message {
+            background: #2ecc71;
+            color: white;
+        }
+        
+        .error-message {
+            background: #e74c3c;
+            color: white;
+        }
+        
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 3rem;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            margin-top: 1rem;
+        }
+        
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #3498db;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>J&J Rénovation Inc.</h1>
+        <p>Votre partenaire en rénovation de confiance</p>
+    </header>
+    
+    <div class="contact-info">
+        <strong>📞 (263) 382-4336</strong>
+        <a href="mailto:J.J.RENOS@hotmail.com">✉️ J.J.RENOS@hotmail.com</a>
+    </div>
+    
+    <nav>
+        <ul>
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#estimation">Estimation gratuite</a></li>
+            <li><a href="https://www.facebook.com/people/JJ-R%C3%A9novation-Inc/61557888504985/" target="_blank">Facebook</a></li>
+        </ul>
+    </nav>
+    
+    <main>
+        <!-- SECTION ACCUEIL -->
+        <section id="accueil">
+            <div class="logo-section">
+                <img src="noir.jpg" alt="Logo J&J Rénovation Inc." onerror="this.style.display='none'">
+            </div>
+            
+            <h2 class="section-title">Bienvenue chez J&J Rénovation Inc.</h2>
+            
+            <div class="accueil-content">
+                <p>Depuis notre création, J&J Rénovation Inc. s'est imposée comme une référence en matière de rénovation résidentielle et commerciale au Québec. Notre équipe passionnée et expérimentée transforme vos espaces de vie en lieux qui vous ressemblent.</p>
+                
+                <p>Nous comprenons que votre maison est bien plus qu'un simple bâtiment, c'est votre refuge, votre espace de vie. C'est pourquoi nous mettons un point d'honneur à réaliser des travaux de qualité supérieure, dans le respect des délais et de votre budget.</p>
+                
+                <p><strong>RBQ: 5967-5988-01</strong> - Entrepreneur général licencié et assuré</p>
+            </div>
+            
+            <div class="accueil-highlights">
+                <div class="highlight-card">
+                    <h3>🏆 Expertise reconnue</h3>
+                    <p>Des années d'expérience à votre service</p>
+                </div>
+                <div class="highlight-card">
+                    <h3>💎 Qualité garantie</h3>
+                    <p>Matériaux de première qualité et finitions impeccables</p>
+                </div>
+                <div class="highlight-card">
+                    <h3>⏱️ Respect des délais</h3>
+                    <p>Projets livrés à temps, sans compromis</p>
+                </div>
+                <div class="highlight-card">
+                    <h3>💰 Prix compétitifs</h3>
+                    <p>Estimations gratuites et transparentes</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- SECTION SERVICES -->
+        <section id="services">
+            <h2 class="section-title">Nos Services</h2>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>🏠 Rénovation intérieure</h3>
+                    <ul>
+                        <li>Rénovation de cuisine complète</li>
+                        <li>Rénovation de salle de bain</li>
+                        <li>Aménagement de sous-sol</li>
+                        <li>Agrandissement d'espace</li>
+                        <li>Réaménagement de pièces</li>
+                        <li>Installation de planchers</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <h3>🎨 Finitions et décoration</h3>
+                    <ul>
+                        <li>Peinture intérieure et extérieure</li>
+                        <li>Installation de moulures</li>
+                        <li>Pose de céramique</li>
+                        <li>Installation de comptoirs</li>
+                        <li>Armoires sur mesure</li>
+                        <li>Revêtements muraux</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <h3>🔨 Travaux structuraux</h3>
+                    <ul>
+                        <li>Démolition et reconstruction</li>
+                        <li>Ouverture de murs porteurs</li>
+                        <li>Renforcement de structure</li>
+                        <li>Installation de poutres</li>
+                        <li>Isolation et insonorisation</li>
+                        <li>Réparation de fondations</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <h3>🏗️ Rénovation extérieure</h3>
+                    <ul>
+                        <li>Réfection de toiture</li>
+                        <li>Installation de revêtement</li>
+                        <li>Portes et fenêtres</li>
+                        <li>Balcons et terrasses</li>
+                        <li>Clôtures et aménagement</li>
+                        <li>Gouttières et drainage</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <h3>⚡ Électricité et plomberie</h3>
+                    <ul>
+                        <li>Mise aux normes électriques</li>
+                        <li>Installation de luminaires</li>
+                        <li>Câblage résidentiel</li>
+                        <li>Plomberie complète</li>
+                        <li>Installation sanitaire</li>
+                        <li>Réparations d'urgence</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <h3>🏢 Projets commerciaux</h3>
+                    <ul>
+                        <li>Rénovation de bureaux</li>
+                        <li>Aménagement commercial</li>
+                        <li>Rénovation de commerces</li>
+                        <li>Espaces de travail modernes</li>
+                        <li>Projets institutionnels</li>
+                        <li>Maintenance préventive</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <!-- SECTION ESTIMATION -->
+        <section class="estimation-section" id="estimation">
+            <h2 class="section-title">Demande d'estimation gratuite</h2>
+            <p style="text-align: center; margin-bottom: 2rem;">Remplissez ce formulaire et nous vous contacterons dans les 24 heures</p>
+            
+            <form id="estimationForm">
+                <div class="form-group">
+                    <label for="nom">Nom complet *</label>
+                    <input type="text" id="nom" name="nom" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Courriel *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="telephone">Téléphone *</label>
+                    <input type="tel" id="telephone" name="telephone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="adresse">Adresse du projet</label>
+                    <input type="text" id="adresse" name="adresse">
+                </div>
+                
+                <div class="form-group">
+                    <label for="type">Type de rénovation *</label>
+                    <select id="type" name="type" required>
+                        <option value="">-- Choisissez --</option>
+                        <option value="cuisine">Cuisine</option>
+                        <option value="salle-bain">Salle de bain</option>
+                        <option value="sous-sol">Sous-sol</option>
+                        <option value="toiture">Toiture</option>
+                        <option value="peinture">Peinture</option>
+                        <option value="exterieur">Extérieur</option>
+                        <option value="commercial">Commercial</option>
+                        <option value="autre">Autre</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="description">Description du projet *</label>
+                    <textarea id="description" name="description" required placeholder="Décrivez votre projet en détail..."></textarea>
+                </div>
+                
+                <button type="submit" id="submitBtn">Envoyer la demande</button>
+                
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <p>Envoi en cours...</p>
+                </div>
+                
+                <div class="message success-message" id="successMessage">
+                    ✓ Votre demande a été envoyée avec succès ! Nous vous contacterons bientôt.
+                </div>
+                
+                <div class="message error-message" id="errorMessage">
+                    ✗ Une erreur s'est produite. Veuillez réessayer ou nous contacter directement.
+                </div>
+            </form>
+        </section>
+    </main>
+    
+    <footer>
+        <p>&copy; 2024 J&J Rénovation Inc. - Tous droits réservés</p>
+        <p>RBQ: 5967-5988-01</p>
+        <p style="margin-top: 1rem;">
+            <a href="mailto:J.J.RENOS@hotmail.com" style="color: #3498db; text-decoration: none;">J.J.RENOS@hotmail.com</a> | 
+            <a href="tel:2633824336" style="color: #3498db; text-decoration: none;">(263) 382-4336</a>
+        </p>
+    </footer>
+    
+    <script>
+        document.getElementById('estimationForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            document.getElementById('successMessage').style.display = 'none';
+            document.getElementById('errorMessage').style.display = 'none';
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('submitBtn').disabled = true;
+            
+            const formData = new FormData(this);
+            
+            try {
+                const response = await fetch('send_email.php', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+                
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('submitBtn').disabled = false;
+                
+                if (result.success) {
+                    document.getElementById('successMessage').style.display = 'block';
+                    this.reset();
+                    
+                    setTimeout(() => {
+                        document.getElementById('successMessage').style.display = 'none';
+                    }, 5000);
+                } else {
+                    document.getElementById('errorMessage').style.display = 'block';
+                }
+            } catch (error) {
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('submitBtn').disabled = false;
+                document.getElementById('errorMessage').style.display = 'block';
+                console.error('Erreur:', error);
+            }
+        });
+    </script>
+</body>
+</html>
